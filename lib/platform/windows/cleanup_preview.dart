@@ -13,8 +13,6 @@ Directory defaultUserTempDirectory() {
   return Directory(p.join(local, 'Temp'));
 }
 
-const _invalidFileAttributes = 0xffffffff;
-
 const recycleCleanupUnavailable =
     'Recycle Bin cleanup is unavailable: exact item identities cannot be '
     'previewed and deleted safely. No empty-all action is performed.';
@@ -103,24 +101,8 @@ class CleanupScanner {
         errors: ['Native Windows file identities are unavailable.'],
       );
     }
-    // Resolve the lazy FFI binding before any fallible calls can set last-error.
-    GetLastError();
     // Missing roots are empty; access failures must not masquerade as empty.
-    final attributes = root.toNativeUtf16();
-    try {
-      if (GetFileAttributes(attributes) == _invalidFileAttributes) {
-        final error = GetLastError();
-        if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND) {
-          return CleanupPreview([]);
-        }
-        throw FileSystemException(
-          'Cannot inspect cleanup root (Win32 $error)',
-          root,
-        );
-      }
-    } finally {
-      calloc.free(attributes);
-    }
+    if (_isMissing(root)) return CleanupPreview([]);
     _PinnedCleanupPath? pinnedRoot;
     try {
       pinnedRoot = _PinnedCleanupPath(root, directory: true);
@@ -199,22 +181,14 @@ class CleanupScanner {
       directory: true,
     );
     _PinnedCleanupPath? parent;
-    final name = candidate.path.toNativeUtf16();
     try {
       if (root.objectIdentity != candidate.rootIdentity ||
           !p.equals(root.canonical, candidate.rootCanonical)) {
         throw StateError('Cleanup root changed during verification.');
       }
       parent = _PinnedCleanupPath(p.dirname(candidate.path), directory: true);
-      if (GetFileAttributes(name) != _invalidFileAttributes) return false;
-      final error = GetLastError();
-      if (error == ERROR_FILE_NOT_FOUND) return true;
-      throw FileSystemException(
-        'Cannot verify cleanup (Win32 $error)',
-        candidate.path,
-      );
+      return _isMissing(candidate.path);
     } finally {
-      calloc.free(name);
       parent?.close();
       root.close();
     }
@@ -255,6 +229,25 @@ class CleanupScanner {
     } finally {
       root.close();
     }
+  }
+}
+
+/// Whether nothing exists at [path]; any other access failure throws.
+///
+/// Never decide this with GetLastError: it is a second FFI call, and the Dart VM
+/// can reset the thread's last error in between.
+bool _isMissing(String path) {
+  if (FileSystemEntity.typeSync(path, followLinks: false) !=
+      FileSystemEntityType.notFound) {
+    return false;
+  }
+  // typeSync also reports notFound on access errors; dart:io captures the real
+  // error code inside the native call.
+  try {
+    File(path).lengthSync();
+    return false;
+  } on PathNotFoundException {
+    return true;
   }
 }
 
