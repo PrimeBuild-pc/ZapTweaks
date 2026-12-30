@@ -2,21 +2,25 @@
   <img src="windows/runner/resources/app_icon.ico" alt="ZapTweaks" width="160">
   <p><strong>Advanced Windows 11 optimization and diagnostics companion.</strong></p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ZapTweaks?style=plastic&amp;logo=git&amp;logoColor=white"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ZapTweaks?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ZapTweaks?style=plastic&amp;logo=github"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest/download/ZapTweaks-Installer.exe"><img src="docs/download.svg" alt="Download ZapTweaks for Windows (latest installer)" width="300" height="60"></a><br>
+    <sub><a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ZapTweaks?style=plastic&amp;logo=github&amp;label=release"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ZapTweaks/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/actions/workflows/flutter-ci.yml"><img alt="Flutter CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ZapTweaks/flutter-ci.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=CI"></a>
-    <a href="https://codecov.io/gh/PrimeBuild-pc/ZapTweaks"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ZapTweaks?style=plastic&amp;label=coverage"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/PrimeBuild-pc/ZapTweaks?logo=git&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PrimeBuild-pc/ZapTweaks?logo=github&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ZapTweaks?logo=github&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
   </p>
   <p>
-    <a href="#features"><img alt="Seven interface languages" src="https://img.shields.io/badge/UI%20languages-7-6f42c1?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
-    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
-    <a href="https://flutter.dev/"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-Dart-02569B?style=plastic&amp;logo=flutter&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f?style=plastic"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ZapTweaks?logo=github&amp;label=release&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ZapTweaks/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/actions/workflows/flutter-ci.yml"><img alt="Flutter CI" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ZapTweaks/flutter-ci.yml?branch=main&amp;logo=githubactions&amp;label=CI&amp;style=flat-square&amp;labelColor=1b0d12&amp;logoColor=f97316"></a>
+    <a href="https://codecov.io/gh/PrimeBuild-pc/ZapTweaks"><img alt="Coverage" src="https://img.shields.io/codecov/c/github/PrimeBuild-pc/ZapTweaks?label=coverage&amp;style=flat-square&amp;labelColor=1b0d12"></a>
+  </p>
+  <p>
+    <a href="#features"><img alt="Seven interface languages" src="https://img.shields.io/badge/UI%20languages-7-6f42c1?logo=googletranslate&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316">
+    <a href="https://flutter.dev/"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter&amp;style=flat-square&amp;labelColor=1b0d12&amp;color=251533&amp;logoColor=f97316"></a>
+    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square&labelColor=1b0d12&color=251533"></a>
   </p>
 </div>
 
@@ -129,4 +133,4 @@ Licensed under the [MIT License](LICENSE). Third-party tools keep their respecti
 
 If ZapTweaks saves you time, you can support its development:
 
-[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=plastic&logo=ko-fi&logoColor=white)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?style=plastic&logo=paypal&logoColor=white)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
+[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?logo=ko-fi&style=flat-square&labelColor=1b0d12&color=251533&logoColor=f97316)](https://ko-fi.com/primebuild) [![PayPal](https://img.shields.io/badge/Support-PayPal-0070BA?logo=paypal&style=flat-square&labelColor=1b0d12&color=251533&logoColor=f97316)](https://paypal.me/PrimeBuildOfficial?country.x=IT&locale.x=it_IT)
