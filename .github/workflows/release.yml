@@ -89,9 +89,7 @@ jobs:
         shell: pwsh
         run: |
           $version = $env:RELEASE_TAG.TrimStart('v')
-          # Fixed-name copy for the README download button.
-          Copy-Item -LiteralPath "output/ZapTweaks_Setup_v$version.exe" -Destination output/ZapTweaks-Installer.exe
-          @("output/ZapTweaks_Portable.zip", "output/ZapTweaks_Setup_v$version.exe", "output/ZapTweaks-Installer.exe") | ForEach-Object {
+          @("output/ZapTweaks_Portable.zip", "output/ZapTweaks_Setup_v$version.exe") | ForEach-Object {
             $hash = (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $([IO.Path]::GetFileName($_))"
           } | Set-Content -LiteralPath output/SHA256SUMS.txt -Encoding ascii
@@ -108,7 +106,6 @@ jobs:
           path: |
             output/ZapTweaks_Portable.zip
             output/ZapTweaks_Setup_${{ github.ref_name }}.exe
-            output/ZapTweaks-Installer.exe
             output/SHA256SUMS.txt
             output/release-notes.md
           if-no-files-found: error
@@ -139,7 +136,7 @@ jobs:
           $relation = gh api "repos/$env:GITHUB_REPOSITORY/compare/$commit...main" --jq .status
           if ($LASTEXITCODE -or $relation -notin @('ahead', 'identical')) { throw 'The tag must point to a commit on main.' }
           $installer = "output/ZapTweaks_Setup_v$version.exe"
-          $assets = @('output/ZapTweaks_Portable.zip', $installer, 'output/ZapTweaks-Installer.exe')
+          $assets = @('output/ZapTweaks_Portable.zip', $installer)
           $expected = foreach ($asset in $assets) {
             $hash = (Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $([IO.Path]::GetFileName($asset))"
