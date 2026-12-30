@@ -2,7 +2,7 @@
   <img src="windows/runner/resources/app_icon.ico" alt="ZapTweaks" width="160">
   <p><strong>Advanced Windows 11 optimization and diagnostics companion.</strong></p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest/download/ZapTweaks-Installer.exe"><img src="docs/download.svg" alt="Download ZapTweaks for Windows (latest installer)" width="300" height="60"></a><br>
+    <a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest"><img src="docs/download.svg" alt="Download ZapTweaks for Windows (latest release)" width="300" height="60"></a><br>
     <sub><a href="https://github.com/PrimeBuild-pc/ZapTweaks/releases/latest">Portable ZIP, release notes and SHA-256 checksums</a></sub>
   </p>
   <p>
