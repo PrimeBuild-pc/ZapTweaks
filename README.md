@@ -51,7 +51,7 @@ It is not meant to replace baseline tools such as [CTT WinUtil](https://github.c
 - **Fluent UI for Windows 11** with system, light and dark themes.
 - **Live dashboard:** CPU, RAM, per-adapter GPU and VRAM readings, GPU selection, and explicit "unavailable" states instead of zeros.
 - **Hardware-aware tweaks** for Intel, AMD and NVIDIA systems.
-- **Safe by design:** apply/revert with state verification, a restore-point gate for aggressive operations, dry-run mode and a recovery journal that restores recorded originals rather than defaults.
+- **Safe by design:** apply/revert with state verification, an optional restore-point prompt before system changes, dry-run mode and a recovery journal that restores recorded originals rather than defaults.
 - **Guided presets** with a per-PC preview (to do / already set / skipped, with the reason) and an undo.
 - **Power plans:** 91 bundled plans, import/export, a hidden-settings explorer, activation and restore of the previous plan.
 - **Apps and services:** app store, installed-app uninstall queue with leftover scan, optional features, startup apps, processes and a curated service safety list.
@@ -92,6 +92,31 @@ irm https://raw.githubusercontent.com/PrimeBuild-pc/ZapTweaks/main/scripts/insta
 
 ZapTweaks exposes advanced settings that can affect stability, security, power use and network behavior. Read each description, create a restore point when asked, and do not apply changes you do not understand.
 
+### How a tweak is applied and rolled back
+
+Native operations record the original value in a local journal before writing, then read the setting back.
+
+```mermaid
+flowchart TD
+    A["Select a tweak or preset"] --> B["Read current state"]
+    B -->|"unsupported or unreadable"| S["Skipped"]
+    B -->|"dry-run mode"| D["Nothing is changed"]
+    B --> C["Backup: save the original value to the journal"]
+    C --> E["Apply (administrator changes go through an elevated helper)"]
+    E --> F{"Read back matches?"}
+    F -->|yes| G["Done (some need a restart)"]
+    F -->|no| H["Marked failed, later system changes are skipped"]
+    H -->|"TCP setting plans"| R
+    H -->|"other operations"| K["No automatic rollback"]
+    G -->|"preset report: Undo"| R
+    G -->|"Recovery journal: supported manual Windows settings"| R
+    R{"Setting still as ZapTweaks wrote it?"}
+    R -->|yes| V["Rollback: restore the original and verify"]
+    R -->|no| X["Conflict: left untouched"]
+```
+
+Turning a switch off is a new change that writes the "off" value or removes the setting. It is not a restore from the journal. Operations without an exact rollback, such as removals and cleanups, cannot be undone this way.
+
 - NIC and device power-saving toggles back up their state locally before changing it.
 - Remote-script actions show a warning before they run.
 - Destructive cleanups preview the exact files first and never empty the Recycle Bin or touch system minidumps.
@@ -100,7 +125,17 @@ ZapTweaks exposes advanced settings that can affect stability, security, power u
 
 ## Catalog and update integrity
 
-The app store, global search and guided setup share a catalog fetched from this repository's `main` branch. Only validated app metadata, HTTPS links and package identities are accepted; remote commands and scripts are rejected. A cached or bundled catalog stays available offline.
+The app store, global search and guided setup share one app catalog, refreshed from this repository's `main` branch without a new release:
+
+```mermaid
+flowchart LR
+    B["Catalog bundled or cached"] --> F["Fetch from main over HTTPS"]
+    F --> V{"Valid metadata only and not older than the bundled one?"}
+    V -->|yes| U["Cache and use it"]
+    V -->|"no, or offline"| K["Keep the cached or bundled catalog"]
+```
+
+Validation checks the schema, sizes, HTTPS links and package identities, and rejects any other field, so a remote catalog cannot carry commands or scripts. The catalog is not signed or hash-checked.
 
 The updater and the PowerShell installer verify the exact official release asset, its size and the SHA-256 digest published by GitHub's HTTPS release API before launching it. The desktop updater also restricts redirects to GitHub asset hosts and rechecks the file immediately before execution. This is integrity verification against GitHub metadata, not Authenticode code signing. Each release ships a `SHA256SUMS.txt` for manual verification.
 
